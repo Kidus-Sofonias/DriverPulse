@@ -1,0 +1,24 @@
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="32" fill="#04101B"/>
+  <rect x="10" y="10" width="108" height="108" rx="26" fill="url(#bg)" stroke="rgba(255,255,255,0.12)"/>
+  <path d="M43 28H66C84.7777 28 100 43.2223 100 62V62C100 80.7777 84.7777 96 66 96H43V28Z" fill="url(#road)"/>
+  <path d="M52 39H65C77.7025 39 88 49.2975 88 62V62C88 74.7025 77.7025 85 65 85H52V39Z" fill="#0B1B2E"/>
+  <path d="M60 49V75" stroke="#F7FBFF" stroke-width="6" stroke-linecap="round" stroke-dasharray="8 10"/>
+  <path d="M31 34C25.268 42.7345 22 53.1847 22 64C22 94.9279 47.0721 120 78 120" stroke="url(#pulse)" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="87" cy="40" r="8" fill="#C7F36B"/>
+  <defs>
+    <linearGradient id="bg" x1="18" y1="14" x2="106" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1B2E"/>
+      <stop offset="1" stop-color="#10253D"/>
+    </linearGradient>
+    <linearGradient id="road" x1="43" y1="28" x2="100" y2="96" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7DD3FC"/>
+      <stop offset="0.55" stop-color="#5EEAD4"/>
+      <stop offset="1" stop-color="#C7F36B"/>
+    </linearGradient>
+    <linearGradient id="pulse" x1="22" y1="34" x2="78" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFB780"/>
+      <stop offset="1" stop-color="#7DD3FC"/>
+    </linearGradient>
+  </defs>
+</svg>
