@@ -30,7 +30,7 @@ export function DashboardScene() {
               <Menu className="h-4 w-4" />
             </div>
             <div>
-              <p className="text-[10px] uppercase tracking-[0.2em] text-mist">DrivePulse</p>
+              <p className="text-[10px] uppercase tracking-[0.2em] text-mist">DriverPulse</p>
               <h3 className="font-display text-2xl font-semibold text-white">Home</h3>
               <p className="text-xs text-mist">admin@sdb.com</p>
             </div>

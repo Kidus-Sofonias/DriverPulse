@@ -67,7 +67,7 @@ const technologyCards = [
   },
 ];
 
-const brandName = "DrivePulse";
+const brandName = "DriverPulse";
 const brandTagline = "Driver Intelligence";
 const downloadHref = "/driverpulse.apk";
 const dashboardHref = "#fleet-admin";

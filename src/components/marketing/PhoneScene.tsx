@@ -61,7 +61,7 @@ export function PhoneScene() {
                   <Menu className="h-4 w-4" />
                 </div>
                 <div>
-                  <p className="text-[10px] uppercase tracking-[0.2em] text-mist">DrivePulse</p>
+                  <p className="text-[10px] uppercase tracking-[0.2em] text-mist">DriverPulse</p>
                   <h3 className="font-display text-[1.45rem] leading-none text-white">Active Trip</h3>
                   <p className="mt-1 text-xs text-mist">sofoniaskidus@gmail.com</p>
                 </div>
