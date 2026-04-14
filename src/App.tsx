@@ -151,6 +151,18 @@ export default function App() {
                 </MagneticButton>
               </div>
 
+              <div className="mt-5 flex flex-wrap gap-3 text-sm text-mist">
+                <div className="rounded-full border border-lime/20 bg-lime/10 px-4 py-2 text-lime">
+                  Hosted backend available on Render
+                </div>
+                <div className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
+                  Android APK download lives on this site
+                </div>
+                <div className="rounded-full border border-white/10 bg-white/[0.03] px-4 py-2">
+                  Web experience included for browser demos
+                </div>
+              </div>
+
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {trustPillars.map((item) => (
                   <div key={item} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
@@ -536,6 +548,10 @@ export default function App() {
                 <p className="mt-5 max-w-2xl text-lg leading-8 text-mist">
                   Use {brandName} to collect better signal data, coach drivers with confidence, and give fleet teams the
                   visibility they need without sacrificing simplicity.
+                </p>
+                <p className="mt-4 max-w-2xl text-sm leading-7 text-mist">
+                  The hosted backend is live for browser demos, and the site continues to provide the packaged Android APK
+                  for direct installs during pilot testing.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
                   <MagneticButton href={downloadHref} download="driverpulse.apk">Download App</MagneticButton>
