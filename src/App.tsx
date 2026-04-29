@@ -67,9 +67,9 @@ const technologyCards = [
   },
 ];
 
-const brandName = "DriverPulse";
+const brandName = "Drive Pulse";
 const brandTagline = "Driver Intelligence";
-const downloadHref = "/driverpulse.apk";
+const downloadHref = "/drivepulse.apk";
 const dashboardHref = "#fleet-admin";
 
 export default function App() {
@@ -117,7 +117,7 @@ export default function App() {
             <div className="rounded-full border border-white/10 px-4 py-2 text-xs uppercase tracking-[0.2em] text-mist">
               EN / AM / OM
             </div>
-            <MagneticButton href={downloadHref} download="driverpulse.apk" className="hidden md:inline-flex">
+            <MagneticButton href={downloadHref} download="drivepulse.apk" className="hidden md:inline-flex">
               Download App
             </MagneticButton>
           </div>
@@ -145,7 +145,7 @@ export default function App() {
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <MagneticButton href={downloadHref} download="driverpulse.apk">Download App</MagneticButton>
+                <MagneticButton href={downloadHref} download="drivepulse.apk">Download App</MagneticButton>
                 <MagneticButton href={dashboardHref} variant="secondary">
                   View Dashboard
                 </MagneticButton>
@@ -554,7 +554,7 @@ export default function App() {
                   for direct installs during pilot testing.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <MagneticButton href={downloadHref} download="driverpulse.apk">Download App</MagneticButton>
+                  <MagneticButton href={downloadHref} download="drivepulse.apk">Download App</MagneticButton>
                   <MagneticButton href={dashboardHref} variant="secondary">
                     Explore Admin View
                   </MagneticButton>

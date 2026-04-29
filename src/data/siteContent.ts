@@ -139,7 +139,7 @@ export const plans = [
 
 export const faqs = [
   {
-    question: "How does DriverPulse score a trip?",
+    question: "How does Drive Pulse score a trip?",
     answer:
       "The platform combines machine learning predictions with rule-based scoring logic, then returns a safety score, risk level, event summary, and confidence signal.",
   },
