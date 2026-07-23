@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import {
   Activity,
@@ -14,6 +14,7 @@ import {
   LayoutDashboard,
   Linkedin,
   Mail,
+  Menu,
   Play,
   Radar,
   ShieldCheck,
@@ -21,6 +22,7 @@ import {
   TimerReset,
   UsersRound,
   Waves,
+  X,
 } from "lucide-react";
 
 import { DashboardScene } from "./components/marketing/DashboardScene";
@@ -74,23 +76,32 @@ const dashboardHref = "#fleet-admin";
 
 export default function App() {
   const [openFaq, setOpenFaq] = useState(0);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const heroY = useTransform(scrollYProgress, [0, 0.25], [0, -60]);
   const haloScale = useTransform(scrollYProgress, [0, 0.3], [1, 1.2]);
   const memoizedStats = useMemo(() => stats, []);
+  const mobileNavRef = useRef<HTMLDivElement | null>(null);
+
+  // Parallax orbs: drift horizontally with scroll
+  const orbLeftX = useTransform(scrollYProgress, [0, 0.4], [0, -30]);
+  const orbRightX = useTransform(scrollYProgress, [0, 0.4], [0, 20]);
 
   return (
     <div className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <motion.div
           className="absolute left-[-12rem] top-[-8rem] h-[32rem] w-[32rem] rounded-full bg-sky/20 blur-[120px]"
-          style={{ scale: haloScale }}
+          style={{ scale: haloScale, x: orbLeftX }}
         />
         <motion.div
           className="absolute right-[-10rem] top-[18rem] h-[30rem] w-[30rem] rounded-full bg-aqua/12 blur-[140px]"
-          style={{ scale: haloScale }}
+          style={{ scale: haloScale, x: orbRightX }}
         />
-        <div className="absolute bottom-[-12rem] left-1/3 h-[28rem] w-[28rem] rounded-full bg-lime/12 blur-[140px]" />
+        <motion.div
+          className="absolute bottom-[-12rem] left-1/3 h-[28rem] w-[28rem] rounded-full bg-lime/12 blur-[140px]"
+          style={{ x: orbLeftX }}
+        />
       </div>
 
       <header className="sticky top-0 z-50 border-b border-white/8 bg-ink/70 backdrop-blur-xl">
@@ -105,6 +116,7 @@ export default function App() {
             </div>
           </a>
 
+          {/* Desktop nav */}
           <nav className="hidden items-center gap-8 lg:flex">
             {navLinks.map((link) => (
               <a key={link.label} href={link.href} className="text-sm text-mist transition hover:text-white">
@@ -121,8 +133,75 @@ export default function App() {
               Download App
             </MagneticButton>
           </div>
+
+          {/* Mobile hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(true)}
+            className="flex items-center justify-center lg:hidden"
+            aria-label="Open navigation menu"
+          >
+            <Menu className="h-6 w-6 text-white" />
+          </button>
         </div>
       </header>
+
+      {/* Mobile navigation drawer */}
+      <AnimatePresence>
+        {mobileNavOpen && (
+          <>
+            <motion.div
+              className="fixed inset-0 z-40 bg-ink/80 backdrop-blur-sm lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setMobileNavOpen(false)}
+            />
+            <motion.div
+              ref={mobileNavRef}
+              className="fixed right-0 top-0 z-50 flex h-full w-72 flex-col gap-6 border-l border-white/10 bg-slate/95 p-6 backdrop-blur-xl lg:hidden"
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 26, stiffness: 260 }}
+            >
+              <div className="flex items-center justify-between">
+                <p className="font-display text-lg font-semibold text-white">Navigation</p>
+                <button
+                  type="button"
+                  onClick={() => setMobileNavOpen(false)}
+                  className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white"
+                  aria-label="Close navigation menu"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <nav className="flex flex-col gap-3">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setMobileNavOpen(false)}
+                    className="rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-sm font-semibold text-mist transition hover:border-sky/20 hover:text-white"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="mt-auto flex flex-col gap-3 border-t border-white/10 pt-6">
+                <div className="rounded-full border border-white/10 px-4 py-2 text-center text-xs uppercase tracking-[0.2em] text-mist">
+                  EN / AM / OM
+                </div>
+                <MagneticButton href={downloadHref} download="drivepulse.apk" className="w-full justify-center">
+                  Download App
+                </MagneticButton>
+              </div>
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
 
       <main id="top">
         <section className="section-shell relative pt-16 sm:pt-20 lg:pt-24">

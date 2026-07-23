@@ -1,28 +1,50 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
-import { Gauge, MapPinned, TriangleAlert } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Gauge, MapPinned, Pause, Play, TriangleAlert } from "lucide-react";
 
 const checkpoints = [
-  { title: "Trip start", x: 18, y: 70, detail: "Trip opened and location sampling started.", badge: "Live", event: "Session opened" },
-  { title: "Unstable motion", x: 38, y: 58, detail: "Unstable motion event placed on the route for reviewer context.", badge: "Event", event: "Unstable motion" },
-  { title: "Hard braking", x: 56, y: 46, detail: "Braking spike appears as a second review marker on the map.", badge: "Event", event: "Hard braking" },
-  { title: "Trip end", x: 76, y: 32, detail: "The route is complete and the admin can inspect event markers.", badge: "Done", event: "Trip end" },
+  { title: "Trip start", x: 18, y: 70, detail: "Trip opened and location sampling started.", badge: "Live", event: "Session opened", score: 92 },
+  { title: "Unstable motion", x: 38, y: 58, detail: "Unstable motion event placed on the route for reviewer context.", badge: "Event", event: "Unstable motion", score: 65 },
+  { title: "Hard braking", x: 56, y: 46, detail: "Braking spike appears as a second review marker on the map.", badge: "Event", event: "Hard braking", score: 48 },
+  { title: "Trip end", x: 76, y: 32, detail: "The route is complete and the admin can inspect event markers.", badge: "Done", event: "Trip end", score: 72 },
 ];
 
 export function LiveTripDemo() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
 
   useEffect(() => {
+    if (!isPlaying) {
+      return;
+    }
     const interval = window.setInterval(() => {
       setActiveIndex((current) => (current + 1) % checkpoints.length);
     }, 2200);
     return () => window.clearInterval(interval);
-  }, []);
+  }, [isPlaying]);
 
   const focusedIndex = hoveredIndex ?? activeIndex;
   const active = checkpoints[focusedIndex];
   const progress = useMemo(() => ((activeIndex + 1) / checkpoints.length) * 100, [activeIndex]);
+
+  const handleScrub = useCallback((event: React.ChangeEvent<HTMLInputElement>) => {
+    const index = Math.round((Number(event.target.value) / 100) * (checkpoints.length - 1));
+    setActiveIndex(index);
+    setIsPlaying(false);
+  }, []);
+
+  const togglePlay = useCallback(() => {
+    setIsPlaying((prev) => !prev);
+  }, []);
+
+  const nextCheckpoint = useCallback(() => {
+    setActiveIndex((current) => (current + 1) % checkpoints.length);
+  }, []);
+
+  const prevCheckpoint = useCallback(() => {
+    setActiveIndex((current) => (current - 1 + checkpoints.length) % checkpoints.length);
+  }, []);
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1.08fr_0.92fr]">
@@ -32,7 +54,25 @@ export function LiveTripDemo() {
             <p className="text-xs uppercase tracking-[0.22em] text-mist">Simulated trip playback</p>
             <h3 className="mt-2 font-display text-2xl font-semibold text-white">Route playback with event markers</h3>
           </div>
-          <div className="rounded-full border border-sky/20 bg-sky/10 px-4 py-2 text-xs text-sky">Hover events</div>
+          <div className="flex items-center gap-3">
+            {/* Live score counter */}
+            <div className="hidden sm:flex items-center gap-2 rounded-full border border-sky/20 bg-sky/10 px-4 py-2">
+              <Gauge className="h-3.5 w-3.5 text-sky" />
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={checkpoints[activeIndex].score}
+                  className="font-display text-sm font-bold text-white"
+                  initial={{ opacity: 0, y: -8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: 8 }}
+                  transition={{ duration: 0.25 }}
+                >
+                  {checkpoints[activeIndex].score}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+            <div className="rounded-full border border-sky/20 bg-sky/10 px-4 py-2 text-xs text-sky">Hover events</div>
+          </div>
         </div>
 
         <div className="relative mt-5 overflow-hidden rounded-[28px] border border-white/10 bg-[#13263a] p-4">
@@ -100,6 +140,46 @@ export function LiveTripDemo() {
                 <p className="mt-2 text-sm font-semibold text-lime">{checkpoints[activeIndex].badge}</p>
               </div>
             </div>
+
+            {/* Playback controls */}
+            <div className="mb-3 flex items-center gap-3">
+              <button
+                type="button"
+                onClick={prevCheckpoint}
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-mist transition hover:text-white"
+              >
+                ←
+              </button>
+              <button
+                type="button"
+                onClick={togglePlay}
+                className="grid h-9 w-9 place-items-center rounded-full border border-sky/20 bg-sky/10 text-sky transition hover:bg-sky/20"
+              >
+                {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+              </button>
+              <button
+                type="button"
+                onClick={nextCheckpoint}
+                className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-mist transition hover:text-white"
+              >
+                →
+              </button>
+
+              {/* Scrubber */}
+              <input
+                type="range"
+                min="0"
+                max="100"
+                value={(activeIndex / (checkpoints.length - 1)) * 100}
+                onChange={handleScrub}
+                className="flex-1 h-1.5 rounded-full appearance-none cursor-pointer"
+                style={{
+                  background: `linear-gradient(to right, #7dd3fc ${progress}%, rgba(255,255,255,0.08) ${progress}%)`,
+                  accentColor: "#7dd3fc",
+                }}
+              />
+            </div>
+
             <div className="h-2 rounded-full bg-white/8">
               <motion.div
                 className="h-full rounded-full bg-gradient-to-r from-aqua via-sky to-lime"
