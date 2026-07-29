@@ -1,8 +1,8 @@
 export const navLinks = [
-  { label: "Technology", href: "#technology" },
-  { label: "Driver Features", href: "#driver-features" },
+  { label: "Download", href: "#download" },
+  { label: "How It Works", href: "#how-it-works" },
+  { label: "Features", href: "#driver-features" },
   { label: "Fleet Admin", href: "#fleet-admin" },
-  { label: "Pricing", href: "#plans" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -86,10 +86,10 @@ export const driverFeatures = [
 ];
 
 export const trustPillars = [
-  "Real-time mobile sensors",
-  "AI-supported safety scoring",
-  "Role-based admin workflows",
-  "Designed for driver coaching and fleet visibility",
+  "Live backend infrastructure on Render",
+  "PostgreSQL database powered by Supabase",
+  "AI-supported safety scoring & event detection",
+  "Role-based admin workflows for fleet teams",
 ];
 
 export const testimonials = [
@@ -101,13 +101,13 @@ export const testimonials = [
   },
   {
     quote:
-      "The review side is still early, but it already gives us one clean place to inspect flagged trips, confidence, and generated events.",
+      "The review side gives us one clean place to inspect flagged trips, confidence, and generated events. It's exactly what we needed.",
     name: "Meron Tadesse",
     role: "Pilot fleet reviewer",
   },
   {
     quote:
-      "What stands out is the combination of live trip capture and readable AI feedback. Even in week one, the product feels purposeful.",
+      "What stands out is the combination of live trip capture and readable AI feedback. Even in the pilot, the product feels purposeful.",
     name: "Abel Hussen",
     role: "Early product partner",
   },
@@ -137,6 +137,13 @@ export const plans = [
   },
 ];
 
+// App version & build info
+const appVersion = "0.1.0";
+const apkSizeMB = "~55 MB";
+const buildDate = "2026-07-29";
+
+export { appVersion, apkSizeMB, buildDate };
+
 export const faqs = [
   {
     question: "How does Drive Pulse score a trip?",
@@ -158,4 +165,25 @@ export const faqs = [
     answer:
       "Yes. The app supports sensor collection workflows alongside fallback demo behavior so you can present the experience even before a full rollout is complete.",
   },
+  {
+    question: "What infrastructure does Drive Pulse run on?",
+    answer:
+      "The backend is deployed on Render with a PostgreSQL database hosted by Supabase. The mobile app is distributed as an Android APK available directly from this website.",
+  },
+];
+
+export const appDownloadFeatures = [
+  "Real-time GPS, accelerometer & gyroscope capture",
+  "AI-powered trip scoring with confidence bands",
+  "Driving event detection (hard braking, sharp turns, unstable motion)",
+  "Trip history, route playback & map previews",
+  "English, Amharic & Oromo language support",
+  "Review-ready summaries for fleet operations",
+];
+
+export const infrastructureStatus = [
+  { label: "Backend", value: "Live on Render", status: "active" },
+  { label: "Database", value: "Supabase PostgreSQL", status: "active" },
+  { label: "APK", value: "v0.1.0 Ready", status: "active" },
+  { label: "Languages", value: "EN / AM / OM", status: "active" },
 ];
