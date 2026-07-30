@@ -139,8 +139,8 @@ export const plans = [
 
 // App version & build info
 const appVersion = "0.1.0";
-const apkSizeMB = "~55 MB";
-const buildDate = "2026-07-29";
+const apkSizeMB = "~56 MB";
+const buildDate = "2026-07-30";
 
 export { appVersion, apkSizeMB, buildDate };
 
