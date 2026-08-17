@@ -2,6 +2,8 @@
 
 Premium React landing page for advertising the DrivePulse app and its fleet dashboard.
 
+> **Documentation:** full project docs live in `../docs/` (see `../docs/WEBSITE.md` and `../docs/README.md`).
+
 ## Stack
 
 - React
