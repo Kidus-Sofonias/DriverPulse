@@ -12,6 +12,31 @@ Premium React landing page for advertising the DrivePulse app and its fleet dash
 - Framer Motion
 - Lucide React
 
+## What the website showcases
+
+- Android app download and live trip workflow
+- GPS, accelerometer, and gyroscope capture
+- Rule-based scoring plus optional ML risk probability
+- Confidence-aware results, generated events, route playback, and review
+- Fleet administration, driver oversight, and multilingual support
+- Partner API: company-owned logins, API-key access, tenant isolation, and compact trip-summary ingestion
+
+## Documentation map
+
+- [Website guide](../docs/WEBSITE.md) — page structure and content editing rules
+- [Project docs](../docs/README.md) — complete product and engineering documentation
+- [Backend integration](../backend/README.md) — partner API and company connection contract
+
+## Source map
+
+```text
+src/App.tsx                 Page composition, navigation, and section layout
+src/data/siteContent.ts    Marketing copy, features, plans, FAQs, and stats
+src/components/marketing/  Product scenes and animated demos
+src/components/ui/         Buttons, counters, titles, and shared primitives
+public/                     APK and favicon/static assets
+```
+
 ## Commands
 
 ```bash

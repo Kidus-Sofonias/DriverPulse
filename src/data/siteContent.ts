@@ -3,6 +3,7 @@ export const navLinks = [
   { label: "How It Works", href: "#how-it-works" },
   { label: "Features", href: "#driver-features" },
   { label: "Fleet Admin", href: "#fleet-admin" },
+  { label: "Partner API", href: "#partner-api" },
   { label: "FAQ", href: "#faq" },
 ];
 
@@ -90,6 +91,26 @@ export const trustPillars = [
   "PostgreSQL database powered by Supabase",
   "AI-supported safety scoring & event detection",
   "Role-based admin workflows for fleet teams",
+  "Company integrations without moving driver databases",
+];
+
+export const partnerFeatures = [
+  {
+    title: "Keep the system you already have",
+    copy: "Companies keep their own users, passwords, login flow, and operational database. A small server-side adapter sends trip summaries when a trip is ready.",
+  },
+  {
+    title: "One key, one company boundary",
+    copy: "Platform admins issue a revocable API key. Every request is scoped to that organization, so one fleet never sees another fleet's drivers or trips.",
+  },
+  {
+    title: "Useful results, minimal storage",
+    copy: "The integration can share external driver and trip IDs, scores, risk, confidence, and model versions without importing raw sensor streams by default.",
+  },
+  {
+    title: "A network view for your operations team",
+    copy: "Our platform admin can search every connected company, filter active organizations, sort by drivers or trips, and see fleet totals from one control surface.",
+  },
 ];
 
 export const testimonials = [
@@ -135,6 +156,19 @@ export const plans = [
     ],
     accent: "from-lime/20 to-peach/20",
   },
+  {
+    title: "Partner API",
+    price: "For teams with an existing system",
+    copy:
+      "Connect your current driver and trip platform to Drive Pulse with an API key and compact, replay-safe trip summaries.",
+    bullets: [
+      "No driver password migration",
+      "Organization-scoped API access",
+      "Idempotent trip-summary ingestion",
+      "Model-versioned safety results",
+    ],
+    accent: "from-aqua/20 to-sky/20",
+  },
 ];
 
 // App version & build info
@@ -169,6 +203,11 @@ export const faqs = [
     question: "What infrastructure does Drive Pulse run on?",
     answer:
       "The backend is deployed on Render with a PostgreSQL database hosted by Supabase. The mobile app is distributed as an Android APK available directly from this website.",
+  },
+  {
+    question: "Can a company integrate without replacing its driver system?",
+    answer:
+      "Yes. A company keeps its own driver accounts and passwords, then uses a server-side API key to send compact trip summaries. External driver and trip IDs remain stable on their side, so the integration does not depend on our internal database structure.",
   },
 ];
 
