@@ -1,5 +1,10 @@
 import { useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  useScroll,
+  useTransform,
+} from "framer-motion";
 import {
   Activity,
   BrainCircuit,
@@ -36,7 +41,21 @@ import { AnimatedCounter } from "./components/ui/AnimatedCounter";
 import { MagneticButton } from "./components/ui/MagneticButton";
 import { SectionTitle } from "./components/ui/SectionTitle";
 import { TiltCard } from "./components/ui/TiltCard";
-import { appDownloadFeatures, appVersion, apkSizeMB, buildDate, driverFeatures, faqs, infrastructureStatus, navLinks, partnerFeatures, plans, processSteps, testimonials, trustPillars } from "./data/siteContent";
+import {
+  appDownloadFeatures,
+  appVersion,
+  apkSizeMB,
+  buildDate,
+  driverFeatures,
+  faqs,
+  infrastructureStatus,
+  navLinks,
+  partnerFeatures,
+  plans,
+  processSteps,
+  testimonials,
+  trustPillars,
+} from "./data/siteContent";
 
 const downloadHref = "/drivepulse.apk";
 const dashboardHref = "#fleet-admin";
@@ -55,10 +74,30 @@ const featureIcons = {
 const processIcons = [Play, Radar, CloudUpload, BrainCircuit, ShieldCheck];
 
 const stats = [
-  { value: 50, suffix: "+", label: "Trips captured and scored in the system", decimals: 0 },
-  { value: 6, suffix: "", label: "Active driver accounts using the mobile app", decimals: 0 },
-  { value: 144000, suffix: "+", label: "Sensor samples collected from live trips", decimals: 0 },
-  { value: 3, suffix: "", label: "Driving event types detected (braking, turning, unstable)", decimals: 0 },
+  {
+    value: 50,
+    suffix: "+",
+    label: "Trips captured and scored in the system",
+    decimals: 0,
+  },
+  {
+    value: 6,
+    suffix: "",
+    label: "Active driver accounts using the mobile app",
+    decimals: 0,
+  },
+  {
+    value: 144000,
+    suffix: "+",
+    label: "Sensor samples collected from live trips",
+    decimals: 0,
+  },
+  {
+    value: 3,
+    suffix: "",
+    label: "Driving event types detected (braking, turning, unstable)",
+    decimals: 0,
+  },
 ];
 
 const technologyCards = [
@@ -116,15 +155,23 @@ export default function App() {
               <CarFront className="h-5 w-5 text-sky" />
             </div>
             <div>
-              <p className="font-display text-lg font-semibold text-white">{brandName}</p>
-              <p className="text-xs uppercase tracking-[0.18em] text-mist">{brandTagline}</p>
+              <p className="font-display text-lg font-semibold text-white">
+                {brandName}
+              </p>
+              <p className="text-xs uppercase tracking-[0.18em] text-mist">
+                {brandTagline}
+              </p>
             </div>
           </a>
 
           {/* Desktop nav */}
           <nav className="hidden items-center gap-8 lg:flex">
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} className="text-sm text-mist transition hover:text-white">
+              <a
+                key={link.label}
+                href={link.href}
+                className="text-sm text-mist transition hover:text-white"
+              >
                 {link.label}
               </a>
             ))}
@@ -134,7 +181,11 @@ export default function App() {
             <div className="rounded-full border border-white/10 px-4 py-2 text-xs uppercase tracking-[0.2em] text-mist">
               EN / AM / OM
             </div>
-            <MagneticButton href={downloadHref} download="drivepulse.apk" className="hidden md:inline-flex">
+            <MagneticButton
+              href={downloadHref}
+              download="drivepulse.apk"
+              className="hidden md:inline-flex"
+            >
               Download App
             </MagneticButton>
           </div>
@@ -171,7 +222,9 @@ export default function App() {
               transition={{ type: "spring", damping: 26, stiffness: 260 }}
             >
               <div className="flex items-center justify-between">
-                <p className="font-display text-lg font-semibold text-white">Navigation</p>
+                <p className="font-display text-lg font-semibold text-white">
+                  Navigation
+                </p>
                 <button
                   type="button"
                   onClick={() => setMobileNavOpen(false)}
@@ -199,7 +252,11 @@ export default function App() {
                 <div className="rounded-full border border-white/10 px-4 py-2 text-center text-xs uppercase tracking-[0.2em] text-mist">
                   EN / AM / OM
                 </div>
-                <MagneticButton href={downloadHref} download="drivepulse.apk" className="w-full justify-center">
+                <MagneticButton
+                  href={downloadHref}
+                  download="drivepulse.apk"
+                  className="w-full justify-center"
+                >
                   Download App
                 </MagneticButton>
               </div>
@@ -221,15 +278,19 @@ export default function App() {
                 AI-powered road safety intelligence
               </span>
               <h1 className="mt-6 max-w-4xl font-display text-5xl font-semibold leading-[0.98] text-white sm:text-6xl lg:text-7xl">
-                Drive smarter. <span className="text-gradient">Stay safer.</span>
+                Drive smarter.{" "}
+                <span className="text-gradient">Stay safer.</span>
               </h1>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-mist sm:text-xl">
-                {brandName} turns live phone sensor data into trip scores, risk analysis, and coaching-ready insight for
-                drivers, fleet teams, and safety partners.
+                {brandName} turns live phone sensor data into trip scores, risk
+                analysis, and coaching-ready insight for drivers, fleet teams,
+                and safety partners.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-4">
-                <MagneticButton href={downloadHref} download="drivepulse.apk">Download App</MagneticButton>
+                <MagneticButton href={downloadHref} download="drivepulse.apk">
+                  Download App
+                </MagneticButton>
                 <MagneticButton href={dashboardHref} variant="secondary">
                   View Dashboard
                 </MagneticButton>
@@ -253,7 +314,9 @@ export default function App() {
                       />
                       <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime shadow-[0_0_8px_rgba(199,243,107,0.7)]" />
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-wider">{item.label}</span>
+                    <span className="text-xs font-semibold uppercase tracking-wider">
+                      {item.label}
+                    </span>
                     <span className="text-xs text-white/60">{item.value}</span>
                   </motion.div>
                 ))}
@@ -261,7 +324,10 @@ export default function App() {
 
               <div className="mt-8 grid gap-3 sm:grid-cols-2">
                 {trustPillars.map((item) => (
-                  <div key={item} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div
+                    key={item}
+                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                  >
                     <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-lime" />
                     <p className="text-sm leading-6 text-mist">{item}</p>
                   </div>
@@ -270,8 +336,14 @@ export default function App() {
 
               <div className="mt-10 grid gap-4 border-t border-white/10 pt-6 sm:grid-cols-3">
                 {[
-                  ["Trip scores", "Delivered with confidence bands and human-readable reasons"],
-                  ["Fleet review", "Flagged trips, human labeling, driver history"],
+                  [
+                    "Trip scores",
+                    "Delivered with confidence bands and human-readable reasons",
+                  ],
+                  [
+                    "Fleet review",
+                    "Flagged trips, human labeling, driver history",
+                  ],
                   ["Languages", "English, Amharic, and Oromo"],
                 ].map(([title, copy]) => (
                   <div key={title}>
@@ -319,7 +391,9 @@ export default function App() {
                   </div>
 
                   <div className="text-center">
-                    <p className="font-display text-xl font-semibold text-white">Drive Pulse</p>
+                    <p className="font-display text-xl font-semibold text-white">
+                      Drive Pulse
+                    </p>
                     <p className="mt-1 text-sm text-mist">Android APK</p>
                   </div>
                 </motion.div>
@@ -329,24 +403,44 @@ export default function App() {
                   initial={{ opacity: 0, x: 30 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
+                  transition={{
+                    duration: 0.7,
+                    ease: [0.22, 1, 0.36, 1],
+                    delay: 0.1,
+                  }}
                 >
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-4">
-                      <p className="text-xs uppercase tracking-[0.2em] text-mist">Version</p>
-                      <p className="mt-2 font-display text-2xl font-semibold text-white">v{appVersion}</p>
+                      <p className="text-xs uppercase tracking-[0.2em] text-mist">
+                        Version
+                      </p>
+                      <p className="mt-2 font-display text-2xl font-semibold text-white">
+                        v{appVersion}
+                      </p>
                     </div>
                     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-4">
-                      <p className="text-xs uppercase tracking-[0.2em] text-mist">File Size</p>
-                      <p className="mt-2 font-display text-2xl font-semibold text-white">{apkSizeMB}</p>
+                      <p className="text-xs uppercase tracking-[0.2em] text-mist">
+                        File Size
+                      </p>
+                      <p className="mt-2 font-display text-2xl font-semibold text-white">
+                        {apkSizeMB}
+                      </p>
                     </div>
                     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-4">
-                      <p className="text-xs uppercase tracking-[0.2em] text-mist">Build Date</p>
-                      <p className="mt-2 font-display text-lg font-semibold text-white">{buildDate}</p>
+                      <p className="text-xs uppercase tracking-[0.2em] text-mist">
+                        Build Date
+                      </p>
+                      <p className="mt-2 font-display text-lg font-semibold text-white">
+                        {buildDate}
+                      </p>
                     </div>
                     <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-4">
-                      <p className="text-xs uppercase tracking-[0.2em] text-mist">Platform</p>
-                      <p className="mt-2 font-display text-lg font-semibold text-white">Android</p>
+                      <p className="text-xs uppercase tracking-[0.2em] text-mist">
+                        Platform
+                      </p>
+                      <p className="mt-2 font-display text-lg font-semibold text-white">
+                        Android
+                      </p>
                     </div>
                   </div>
 
@@ -363,7 +457,8 @@ export default function App() {
                       <span className="relative z-10">Download APK</span>
                     </motion.a>
                     <p className="mt-3 text-center text-xs text-mist">
-                      Sideload on any Android device. Enable "Install from unknown sources" in settings.
+                      Sideload on any Android device. Enable "Install from
+                      unknown sources" in settings.
                     </p>
                   </div>
                 </motion.div>
@@ -378,9 +473,14 @@ export default function App() {
                 transition={{ duration: 0.6, delay: 0.2 }}
               >
                 {appDownloadFeatures.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3">
+                  <div
+                    key={feature}
+                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3"
+                  >
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
-                    <span className="text-sm leading-6 text-mist">{feature}</span>
+                    <span className="text-sm leading-6 text-mist">
+                      {feature}
+                    </span>
                   </div>
                 ))}
               </motion.div>
@@ -393,12 +493,19 @@ export default function App() {
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: 0.3 }}
               >
-                <p className="text-center text-xs uppercase tracking-[0.2em] text-mist">Live Infrastructure Status</p>
+                <p className="text-center text-xs uppercase tracking-[0.2em] text-mist">
+                  Live Infrastructure Status
+                </p>
                 <div className="mt-4 flex flex-wrap justify-center gap-4">
                   {infrastructureStatus.map((item) => (
-                    <div key={item.label} className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2">
+                    <div
+                      key={item.label}
+                      className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2"
+                    >
                       <span className="h-2.5 w-2.5 rounded-full bg-lime shadow-[0_0_10px_rgba(199,243,107,0.6)]" />
-                      <span className="text-sm font-semibold text-white">{item.label}</span>
+                      <span className="text-sm font-semibold text-white">
+                        {item.label}
+                      </span>
                       <span className="text-sm text-mist">{item.value}</span>
                     </div>
                   ))}
@@ -431,13 +538,19 @@ export default function App() {
                     transition={{ delay: index * 0.08, duration: 0.55 }}
                   >
                     <div className="mb-5 flex items-center justify-between">
-                      <span className="font-display text-2xl text-white/25">{step.step}</span>
+                      <span className="font-display text-2xl text-white/25">
+                        {step.step}
+                      </span>
                       <div className="grid h-11 w-11 place-items-center rounded-2xl border border-sky/20 bg-sky/10 text-sky">
                         <Icon className="h-5 w-5" />
                       </div>
                     </div>
-                    <h3 className="font-display text-xl font-semibold text-white">{step.title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-mist">{step.copy}</p>
+                    <h3 className="font-display text-xl font-semibold text-white">
+                      {step.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-mist">
+                      {step.copy}
+                    </p>
                   </motion.div>
                 );
               })}
@@ -454,7 +567,8 @@ export default function App() {
 
           <div className="mt-14 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
             {driverFeatures.map((feature, index) => {
-              const Icon = featureIcons[feature.key as keyof typeof featureIcons];
+              const Icon =
+                featureIcons[feature.key as keyof typeof featureIcons];
               return (
                 <motion.div
                   key={feature.key}
@@ -463,13 +577,24 @@ export default function App() {
                   viewport={{ once: true, amount: 0.2 }}
                   transition={{ delay: index * 0.06, duration: 0.55 }}
                 >
-                  <TiltCard className="h-full p-5" glow={index % 2 === 0 ? "rgba(94, 234, 212, 0.24)" : "rgba(125, 211, 252, 0.28)"}>
+                  <TiltCard
+                    className="h-full p-5"
+                    glow={
+                      index % 2 === 0
+                        ? "rgba(94, 234, 212, 0.24)"
+                        : "rgba(125, 211, 252, 0.28)"
+                    }
+                  >
                     <div className="flex h-full flex-col">
                       <div className="grid h-12 w-12 place-items-center rounded-2xl border border-white/10 bg-white/[0.05] text-sky">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <h3 className="mt-6 font-display text-xl font-semibold text-white">{feature.title}</h3>
-                      <p className="mt-3 text-sm leading-6 text-mist">{feature.copy}</p>
+                      <h3 className="mt-6 font-display text-xl font-semibold text-white">
+                        {feature.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-6 text-mist">
+                        {feature.copy}
+                      </p>
                       <div className="mt-5 rounded-2xl border border-white/10 bg-white/[0.03] p-4 text-sm leading-6 text-white/80">
                         {feature.detail}
                       </div>
@@ -496,7 +621,10 @@ export default function App() {
                   "Fleet tools only unlock for users whose backend role is already set to admin.",
                   "Reviewers can inspect scores, events, predictions, labels, driver history, and risk distribution from one place.",
                 ].map((line) => (
-                  <div key={line} className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
+                  <div
+                    key={line}
+                    className="flex gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4"
+                  >
                     <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-lime" />
                     <p className="text-sm leading-6 text-mist">{line}</p>
                   </div>
@@ -517,8 +645,16 @@ export default function App() {
                 copy="Drive Pulse gives companies a low-friction integration path: keep your existing driver database and login flow, then send the trip results your operations team needs."
               />
               <div className="mt-8 flex flex-wrap gap-3">
-                {["API-key access", "Tenant isolation", "Replay-safe ingestion", "No raw telemetry required"].map((label) => (
-                  <span key={label} className="rounded-full border border-lime/20 bg-lime/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-lime">
+                {[
+                  "API-key access",
+                  "Tenant isolation",
+                  "Replay-safe ingestion",
+                  "No raw telemetry required",
+                ].map((label) => (
+                  <span
+                    key={label}
+                    className="rounded-full border border-lime/20 bg-lime/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-lime"
+                  >
                     {label}
                   </span>
                 ))}
@@ -527,7 +663,9 @@ export default function App() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               {partnerFeatures.map((feature, index) => {
-                const Icon = [Network, KeyRound, Database, LayoutDashboard][index];
+                const Icon = [Network, KeyRound, Database, LayoutDashboard][
+                  index
+                ];
                 return (
                   <motion.div
                     key={feature.title}
@@ -538,8 +676,12 @@ export default function App() {
                     transition={{ delay: index * 0.08, duration: 0.5 }}
                   >
                     <Icon className="h-5 w-5 text-sky" />
-                    <h3 className="mt-5 font-display text-xl font-semibold text-white">{feature.title}</h3>
-                    <p className="mt-3 text-sm leading-6 text-mist">{feature.copy}</p>
+                    <h3 className="mt-5 font-display text-xl font-semibold text-white">
+                      {feature.title}
+                    </h3>
+                    <p className="mt-3 text-sm leading-6 text-mist">
+                      {feature.copy}
+                    </p>
                   </motion.div>
                 );
               })}
@@ -549,12 +691,20 @@ export default function App() {
           <div className="mt-10 rounded-[32px] border border-sky/20 bg-sky/5 p-6 sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="text-xs uppercase tracking-[0.2em] text-sky">Integration contract</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-sky">
+                  Integration contract
+                </p>
                 <p className="mt-3 max-w-3xl text-base leading-7 text-white/90">
-                  Send an external driver ID, external trip ID, timestamps, score, risk, confidence, and model version. Repeating a trip ID updates the existing summary instead of creating duplicates.
+                  Send an external driver ID, external trip ID, timestamps,
+                  score, risk, confidence, and model version. Repeating a trip
+                  ID updates the existing summary instead of creating
+                  duplicates.
                 </p>
               </div>
-              <a href="mailto:sofoniaskidus@gmail.com?subject=Drive%20Pulse%20Partner%20API" className="inline-flex shrink-0 items-center justify-center rounded-full border border-sky/30 bg-sky/10 px-5 py-3 text-sm font-semibold text-sky transition hover:bg-sky/20">
+              <a
+                href="mailto:sofoniaskidus@gmail.com?subject=Drive%20Pulse%20Partner%20API"
+                className="inline-flex shrink-0 items-center justify-center rounded-full border border-sky/30 bg-sky/10 px-5 py-3 text-sm font-semibold text-sky transition hover:bg-sky/20"
+              >
                 Talk about integration
               </a>
             </div>
@@ -570,17 +720,34 @@ export default function App() {
                 copy={`${brandName} connects signal capture, event generation, confidence scoring, and rule-aware interpretation so results stay useful in the real world.`}
               />
 
-              <TiltCard className="mt-10 overflow-hidden p-6" glow="rgba(199, 243, 107, 0.22)">
+              <TiltCard
+                className="mt-10 overflow-hidden p-6"
+                glow="rgba(199, 243, 107, 0.22)"
+              >
                 <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
                   <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5">
-                    <p className="text-xs uppercase tracking-[0.2em] text-mist">Safety review pipeline</p>
+                    <p className="text-xs uppercase tracking-[0.2em] text-mist">
+                      Safety review pipeline
+                    </p>
                     <div className="mt-6 rounded-[24px] border border-white/10 bg-slate/80 p-4">
                       <div className="grid gap-3">
                         {[
-                          ["Sensor batches", "Trip samples arrive from the mobile app in bursts while the trip is active."],
-                          ["Generated events", "The backend turns spikes and instability into named events such as unstable motion."],
-                          ["Score + confidence", "The finalized trip stores score, risk level, confidence, and reasons together."],
-                          ["Human review", "Admins open the trip route, inspect events on the map, and confirm the safety story."],
+                          [
+                            "Sensor batches",
+                            "Trip samples arrive from the mobile app in bursts while the trip is active.",
+                          ],
+                          [
+                            "Generated events",
+                            "The backend turns spikes and instability into named events such as unstable motion.",
+                          ],
+                          [
+                            "Score + confidence",
+                            "The finalized trip stores score, risk level, confidence, and reasons together.",
+                          ],
+                          [
+                            "Human review",
+                            "Admins open the trip route, inspect events on the map, and confirm the safety story.",
+                          ],
                         ].map(([title, copy], index) => (
                           <motion.div
                             key={title}
@@ -593,8 +760,12 @@ export default function App() {
                             <div className="flex items-start gap-3">
                               <div className="mt-1 h-2.5 w-2.5 rounded-full bg-sky" />
                               <div>
-                                <p className="font-semibold text-white">{title}</p>
-                                <p className="mt-2 text-sm leading-6 text-mist">{copy}</p>
+                                <p className="font-semibold text-white">
+                                  {title}
+                                </p>
+                                <p className="mt-2 text-sm leading-6 text-mist">
+                                  {copy}
+                                </p>
                               </div>
                             </div>
                           </motion.div>
@@ -605,9 +776,16 @@ export default function App() {
 
                   <div className="space-y-4">
                     {technologyCards.map((card) => (
-                      <div key={card.title} className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5">
-                        <h3 className="font-display text-xl font-semibold text-white">{card.title}</h3>
-                        <p className="mt-3 text-sm leading-6 text-mist">{card.copy}</p>
+                      <div
+                        key={card.title}
+                        className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5"
+                      >
+                        <h3 className="font-display text-xl font-semibold text-white">
+                          {card.title}
+                        </h3>
+                        <p className="mt-3 text-sm leading-6 text-mist">
+                          {card.copy}
+                        </p>
                       </div>
                     ))}
                   </div>
@@ -617,21 +795,42 @@ export default function App() {
 
             <div className="space-y-5">
               <TiltCard className="p-5" glow="rgba(125, 211, 252, 0.2)">
-                <p className="text-xs uppercase tracking-[0.2em] text-mist">Technology stack</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-mist">
+                  Technology stack
+                </p>
                 <div className="mt-5 grid gap-3">
                   {[
-                    { icon: Radar, title: "Real-time mobile sensors", text: "GPS, accelerometer, and gyroscope sampling during a live trip." },
-                    { icon: BrainCircuit, title: "Risk inference", text: "Predictive scoring plus rule checks to increase explainability." },
-                    { icon: Globe2, title: "Operational visibility", text: "Role-based dashboards, review queues, and fleet analytics." },
+                    {
+                      icon: Radar,
+                      title: "Real-time mobile sensors",
+                      text: "GPS, accelerometer, and gyroscope sampling during a live trip.",
+                    },
+                    {
+                      icon: BrainCircuit,
+                      title: "Risk inference",
+                      text: "Predictive scoring plus rule checks to increase explainability.",
+                    },
+                    {
+                      icon: Globe2,
+                      title: "Operational visibility",
+                      text: "Role-based dashboards, review queues, and fleet analytics.",
+                    },
                   ].map((item) => {
                     const Icon = item.icon;
                     return (
-                      <div key={item.title} className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4">
+                      <div
+                        key={item.title}
+                        className="rounded-[24px] border border-white/10 bg-white/[0.03] p-4"
+                      >
                         <div className="flex items-center gap-3">
                           <Icon className="h-5 w-5 text-sky" />
-                          <p className="font-semibold text-white">{item.title}</p>
+                          <p className="font-semibold text-white">
+                            {item.title}
+                          </p>
                         </div>
-                        <p className="mt-3 text-sm leading-6 text-mist">{item.text}</p>
+                        <p className="mt-3 text-sm leading-6 text-mist">
+                          {item.text}
+                        </p>
                       </div>
                     );
                   })}
@@ -639,18 +838,31 @@ export default function App() {
               </TiltCard>
 
               <TiltCard className="p-5" glow="rgba(94, 234, 212, 0.18)">
-                <p className="text-xs uppercase tracking-[0.2em] text-mist">Model output snapshot</p>
+                <p className="text-xs uppercase tracking-[0.2em] text-mist">
+                  Model output snapshot
+                </p>
                 <div className="mt-5 rounded-[26px] border border-white/10 bg-slate/80 p-5">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <p className="font-display text-4xl text-white">0.89</p>
-                      <p className="mt-1 text-sm text-mist">confidence band: high</p>
+                      <p className="mt-1 text-sm text-mist">
+                        confidence band: high
+                      </p>
                     </div>
-                    <div className="rounded-full border border-lime/20 bg-lime/10 px-3 py-1 text-xs text-lime">low risk</div>
+                    <div className="rounded-full border border-lime/20 bg-lime/10 px-3 py-1 text-xs text-lime">
+                      low risk
+                    </div>
                   </div>
                   <div className="mt-5 space-y-3">
-                    {["Stable speed profile", "Limited harsh braking pattern", "Route behavior remained controlled"].map((item) => (
-                      <div key={item} className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-mist">
+                    {[
+                      "Stable speed profile",
+                      "Limited harsh braking pattern",
+                      "Route behavior remained controlled",
+                    ].map((item) => (
+                      <div
+                        key={item}
+                        className="rounded-2xl border border-white/10 bg-white/[0.03] px-3 py-2 text-sm text-mist"
+                      >
                         {item}
                       </div>
                     ))}
@@ -710,10 +922,17 @@ export default function App() {
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ delay: index * 0.08, duration: 0.55 }}
               >
-                <TiltCard className="h-full p-5" glow="rgba(125, 211, 252, 0.2)">
-                  <p className="text-base leading-8 text-white/90">"{testimonial.quote}"</p>
+                <TiltCard
+                  className="h-full p-5"
+                  glow="rgba(125, 211, 252, 0.2)"
+                >
+                  <p className="text-base leading-8 text-white/90">
+                    "{testimonial.quote}"
+                  </p>
                   <div className="mt-8 border-t border-white/10 pt-5">
-                    <p className="font-display text-lg text-white">{testimonial.name}</p>
+                    <p className="font-display text-lg text-white">
+                      {testimonial.name}
+                    </p>
                     <p className="mt-1 text-sm text-mist">{testimonial.role}</p>
                   </div>
                 </TiltCard>
@@ -738,17 +957,37 @@ export default function App() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ delay: index * 0.08, duration: 0.55 }}
               >
-                <TiltCard className="h-full p-6" glow={index === 0 ? "rgba(125, 211, 252, 0.24)" : "rgba(199, 243, 107, 0.2)"}>
-                  <div className={`rounded-[28px] border border-white/10 bg-gradient-to-br ${plan.accent} p-6`}>
-                    <p className="text-xs uppercase tracking-[0.2em] text-mist">{plan.price}</p>
-                    <h3 className="mt-3 font-display text-3xl font-semibold text-white">{plan.title}</h3>
-                    <p className="mt-4 max-w-xl text-sm leading-7 text-white/80">{plan.copy}</p>
+                <TiltCard
+                  className="h-full p-6"
+                  glow={
+                    index === 0
+                      ? "rgba(125, 211, 252, 0.24)"
+                      : "rgba(199, 243, 107, 0.2)"
+                  }
+                >
+                  <div
+                    className={`rounded-[28px] border border-white/10 bg-gradient-to-br ${plan.accent} p-6`}
+                  >
+                    <p className="text-xs uppercase tracking-[0.2em] text-mist">
+                      {plan.price}
+                    </p>
+                    <h3 className="mt-3 font-display text-3xl font-semibold text-white">
+                      {plan.title}
+                    </h3>
+                    <p className="mt-4 max-w-xl text-sm leading-7 text-white/80">
+                      {plan.copy}
+                    </p>
 
                     <div className="mt-6 grid gap-3">
                       {plan.bullets.map((bullet) => (
-                        <div key={bullet} className="flex items-start gap-3 rounded-2xl border border-white/10 bg-slate/70 px-4 py-3">
+                        <div
+                          key={bullet}
+                          className="flex items-start gap-3 rounded-2xl border border-white/10 bg-slate/70 px-4 py-3"
+                        >
                           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
-                          <span className="text-sm text-white/85">{bullet}</span>
+                          <span className="text-sm text-white/85">
+                            {bullet}
+                          </span>
                         </div>
                       ))}
                     </div>
@@ -780,7 +1019,9 @@ export default function App() {
                   transition={{ delay: index * 0.05, duration: 0.45 }}
                 >
                   <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-display text-xl text-white">{item.question}</h3>
+                    <h3 className="font-display text-xl text-white">
+                      {item.question}
+                    </h3>
                     <div className="grid h-10 w-10 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-sky">
                       {isOpen ? "-" : "+"}
                     </div>
@@ -811,22 +1052,28 @@ export default function App() {
             <div className="relative z-10 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
               <div>
                 <span className="eyebrow">
-                  <Sparkles className="h-3.5 w-3.5" />
-                  v{appVersion} — Ready to deploy
+                  <Sparkles className="h-3.5 w-3.5" />v{appVersion} — Ready to
+                  deploy
                 </span>
                 <h2 className="mt-5 font-display text-4xl font-semibold leading-tight text-white sm:text-5xl">
                   Turn every trip into a clearer safety decision.
                 </h2>
                 <p className="mt-5 max-w-2xl text-lg leading-8 text-mist">
-                  Use {brandName} to collect real sensor data, receive AI-powered trip scores, and give fleet teams the
-                  visibility they need — all backed by a live infrastructure on Render + Supabase PostgreSQL.
+                  Use {brandName} to collect real sensor data, receive
+                  AI-powered trip scores, and give fleet teams the visibility
+                  they need — all backed by a live infrastructure on Render +
+                  Supabase PostgreSQL.
                 </p>
                 <p className="mt-4 max-w-2xl text-sm leading-7 text-mist">
-                  Android APK v{appVersion} ({apkSizeMB}) is ready for sideloading. The backed is deployed, database is migrated,
-                  and the product is fully operational for pilot testing and production rollout.
+                  Android APK v{appVersion} ({apkSizeMB}) is ready for
+                  sideloading. The backed is deployed, database is migrated, and
+                  the product is fully operational for pilot testing and
+                  production rollout.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-4">
-                  <MagneticButton href={downloadHref} download="drivepulse.apk">Download App</MagneticButton>
+                  <MagneticButton href={downloadHref} download="drivepulse.apk">
+                    Download App
+                  </MagneticButton>
                   <MagneticButton href={dashboardHref} variant="secondary">
                     Explore Admin View
                   </MagneticButton>
@@ -835,17 +1082,40 @@ export default function App() {
 
               <div className="grid gap-4 sm:grid-cols-2">
                 {[
-                  { icon: Radar, title: "Sensor-rich capture", text: "Live GPS, accelerometer, and gyroscope collection during active trips." },
-                  { icon: BrainCircuit, title: "AI safety scoring", text: "Confidence-aware predictions and readable risk reasoning for every finalized trip." },
-                  { icon: UsersRound, title: "Fleet visibility", text: "Role-based dashboards, review labels, driver history, and oversight at scale." },
-                  { icon: Languages, title: "Local adoption", text: "English, Amharic, and Oromo support help teams roll out safely and confidently." },
+                  {
+                    icon: Radar,
+                    title: "Sensor-rich capture",
+                    text: "Live GPS, accelerometer, and gyroscope collection during active trips.",
+                  },
+                  {
+                    icon: BrainCircuit,
+                    title: "AI safety scoring",
+                    text: "Confidence-aware predictions and readable risk reasoning for every finalized trip.",
+                  },
+                  {
+                    icon: UsersRound,
+                    title: "Fleet visibility",
+                    text: "Role-based dashboards, review labels, driver history, and oversight at scale.",
+                  },
+                  {
+                    icon: Languages,
+                    title: "Local adoption",
+                    text: "English, Amharic, and Oromo support help teams roll out safely and confidently.",
+                  },
                 ].map((item) => {
                   const Icon = item.icon;
                   return (
-                    <div key={item.title} className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5">
+                    <div
+                      key={item.title}
+                      className="rounded-[28px] border border-white/10 bg-white/[0.04] p-5"
+                    >
                       <Icon className="h-5 w-5 text-lime" />
-                      <h3 className="mt-4 font-display text-xl text-white">{item.title}</h3>
-                      <p className="mt-3 text-sm leading-6 text-mist">{item.text}</p>
+                      <h3 className="mt-4 font-display text-xl text-white">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 text-sm leading-6 text-mist">
+                        {item.text}
+                      </p>
                     </div>
                   );
                 })}
@@ -862,14 +1132,22 @@ export default function App() {
               <CarFront className="h-5 w-5 text-sky" />
             </div>
             <div>
-              <p className="font-display text-lg font-semibold text-white">{brandName}</p>
-              <p className="text-sm text-mist">Premium driver intelligence for safer roads and smarter fleets.</p>
+              <p className="font-display text-lg font-semibold text-white">
+                {brandName}
+              </p>
+              <p className="text-sm text-mist">
+                Premium driver intelligence for safer roads and smarter fleets.
+              </p>
             </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-6 text-sm text-mist">
             {navLinks.map((link) => (
-              <a key={link.label} href={link.href} className="transition hover:text-white">
+              <a
+                key={link.label}
+                href={link.href}
+                className="transition hover:text-white"
+              >
                 {link.label}
               </a>
             ))}
@@ -877,9 +1155,21 @@ export default function App() {
 
           <div className="flex flex-wrap items-center gap-3">
             {[
-              { icon: Mail, label: "Email", href: "mailto:sofoniaskidus@gmail.com" },
-              { icon: Github, label: "GitHub", href: "https://github.com/Kidus-Sofonias" },
-              { icon: Linkedin, label: "LinkedIn", href: "https://linkedin.com/in/kidus-sofonias-149750375" },
+              {
+                icon: Mail,
+                label: "Email",
+                href: "mailto:sofoniaskidus@gmail.com",
+              },
+              {
+                icon: Github,
+                label: "GitHub",
+                href: "https://github.com/Kidus-Sofonias",
+              },
+              {
+                icon: Linkedin,
+                label: "LinkedIn",
+                href: "https://linkedin.com/in/kidus-sofonias-149750375",
+              },
               { icon: Waves, label: "Language", href: "#top" },
             ].map((item) => {
               const Icon = item.icon;

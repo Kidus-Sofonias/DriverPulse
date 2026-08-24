@@ -40,25 +40,29 @@ export const driverFeatures = [
     key: "tracking",
     title: "Real-time trip tracking",
     copy: "Live trip state, elapsed time, sample sync status, and upload health in one focused workspace.",
-    detail: "Built for active driving sessions with clear progress and finalize-ready states.",
+    detail:
+      "Built for active driving sessions with clear progress and finalize-ready states.",
   },
   {
     key: "sensors",
     title: "Sensor collection with demo fallback",
     copy: "The app captures GPS, accelerometer, and gyroscope data and can gracefully switch into fallback demo behavior when needed.",
-    detail: "Useful for onboarding, demos, and environments with limited sensor availability.",
+    detail:
+      "Useful for onboarding, demos, and environments with limited sensor availability.",
   },
   {
     key: "score",
     title: "Score, risk, probability, confidence",
     copy: "Each completed trip surfaces a safety score, risk level, confidence band, and probability-backed decision support.",
-    detail: "The result is transparent enough for both drivers and reviewers to trust.",
+    detail:
+      "The result is transparent enough for both drivers and reviewers to trust.",
   },
   {
     key: "reasons",
     title: "Human-readable explanations",
     copy: "Unsafe or stable patterns are translated into plain-language reasons instead of raw model output alone.",
-    detail: "That means drivers understand what changed and what to improve next.",
+    detail:
+      "That means drivers understand what changed and what to improve next.",
   },
   {
     key: "events",
@@ -82,7 +86,8 @@ export const driverFeatures = [
     key: "review",
     title: "Review-ready summaries",
     copy: "Processed trips package reasons, events, confidence, and review data into a format that operations teams can act on fast.",
-    detail: "From field teams to supervisors, everyone sees the same safety story.",
+    detail:
+      "From field teams to supervisors, everyone sees the same safety story.",
   },
 ];
 
@@ -138,16 +143,19 @@ export const plans = [
   {
     title: "Personal Driver",
     price: "For safer daily driving",
-    copy:
-      "Trip tracking, sensor capture, score insights, route playback, and multilingual coaching for individual drivers.",
-    bullets: ["Live trip sessions", "AI safety score", "Trip history & insights", "English, Amharic, Oromo"],
+    copy: "Trip tracking, sensor capture, score insights, route playback, and multilingual coaching for individual drivers.",
+    bullets: [
+      "Live trip sessions",
+      "AI safety score",
+      "Trip history & insights",
+      "English, Amharic, Oromo",
+    ],
     accent: "from-sky/25 to-aqua/20",
   },
   {
     title: "Fleet & Company",
     price: "For high-visibility operations",
-    copy:
-      "Risk dashboards, review queues, driver management, and trip-level analysis for teams who need oversight at scale.",
+    copy: "Risk dashboards, review queues, driver management, and trip-level analysis for teams who need oversight at scale.",
     bullets: [
       "Fleet metrics dashboard",
       "Flagged trip review",
@@ -159,8 +167,7 @@ export const plans = [
   {
     title: "Partner API",
     price: "For teams with an existing system",
-    copy:
-      "Connect your current driver and trip platform to Drive Pulse with an API key and compact, replay-safe trip summaries.",
+    copy: "Connect your current driver and trip platform to Drive Pulse with an API key and compact, replay-safe trip summaries.",
     bullets: [
       "No driver password migration",
       "Organization-scoped API access",
