@@ -48,5 +48,5 @@ npm run build
 ## Notes
 
 - The landing page lives in `src/App.tsx` with reusable UI and showcase components in `src/components`.
-- The current `Download App` CTA points to the final CTA section so the site works end to end without assuming a public APK/store URL.
-- When you have a real Play Store, App Store, or hosted APK link, update `downloadHref` in `src/App.tsx`.
+- Download CTAs lead to `/download`, which provides APK details and installation steps before linking to the bundled APK.
+- The privacy overview is at `/privacy`; update it when data handling, account controls, or retention behavior changes.

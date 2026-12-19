@@ -1,39 +1,65 @@
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
-import type { PropsWithChildren } from "react";
+import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import type { AriaRole, MouseEvent, PropsWithChildren } from "react";
 
 type TiltCardProps = PropsWithChildren<{
   className?: string;
+  contentClassName?: string;
   glow?: string;
+  role?: AriaRole;
+  reveal?: boolean;
 }>;
 
-export function TiltCard({ children, className = "", glow = "rgba(125, 211, 252, 0.28)" }: TiltCardProps) {
-  const rotateX = useMotionValue(0);
-  const rotateY = useMotionValue(0);
+export function TiltCard({
+  children,
+  className = "",
+  contentClassName = "",
+  glow,
+  role,
+  reveal = false,
+}: TiltCardProps) {
+  const reduceMotion = useReducedMotion();
+  const tiltX = useMotionValue(0);
+  const tiltY = useMotionValue(0);
+  const rotateX = useSpring(tiltX, { stiffness: 190, damping: 22, mass: 0.6 });
+  const rotateY = useSpring(tiltY, { stiffness: 190, damping: 22, mass: 0.6 });
 
-  const springX = useSpring(rotateX, { stiffness: 180, damping: 18, mass: 0.25 });
-  const springY = useSpring(rotateY, { stiffness: 180, damping: 18, mass: 0.25 });
-  const background = useMotionTemplate`radial-gradient(circle at 50% 0%, ${glow}, transparent 45%)`;
+  function handlePointerMove(event: MouseEvent<HTMLDivElement>) {
+    if (reduceMotion) {
+      return;
+    }
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+    tiltX.set(-y * 7);
+    tiltY.set(x * 7);
+  }
+
+  function resetTilt() {
+    tiltX.set(0);
+    tiltY.set(0);
+  }
 
   return (
-    <div className="perspective-1200">
-      <motion.div
-        className={`glass-panel relative overflow-hidden rounded-[28px] ${className}`}
-        style={{ rotateX: springX, rotateY: springY }}
-        onMouseMove={(event) => {
-          const bounds = event.currentTarget.getBoundingClientRect();
-          const px = (event.clientX - bounds.left) / bounds.width;
-          const py = (event.clientY - bounds.top) / bounds.height;
-          rotateX.set((0.5 - py) * 16);
-          rotateY.set((px - 0.5) * 16);
-        }}
-        onMouseLeave={() => {
-          rotateX.set(0);
-          rotateY.set(0);
-        }}
-      >
-        <motion.div className="pointer-events-none absolute inset-0 opacity-70" style={{ background }} />
-        <div className="relative z-10">{children}</div>
-      </motion.div>
-    </div>
+    <motion.div
+      className={`road-flat-card ${className}`}
+      role={role}
+      initial={reveal ? { opacity: 0, y: 20 } : undefined}
+      whileInView={reveal ? { opacity: 1, y: 0 } : undefined}
+      viewport={reveal ? { once: true, amount: 0.2 } : undefined}
+      style={{
+        rotateX: reduceMotion ? 0 : rotateX,
+        rotateY: reduceMotion ? 0 : rotateY,
+        transformPerspective: 1000,
+        boxShadow: glow ? `0 18px 48px ${glow}` : undefined,
+      }}
+      onMouseMove={handlePointerMove}
+      onMouseLeave={resetTilt}
+      whileHover={reduceMotion ? undefined : { y: -5, scale: 1.01 }}
+      transition={reveal ? { duration: 0.45, ease: [0.22, 1, 0.36, 1] } : { type: "spring", stiffness: 220, damping: 22 }}
+    >
+      <span className="road-card-stack-layer road-card-stack-back" aria-hidden="true" />
+      <span className="road-card-stack-layer road-card-stack-middle" aria-hidden="true" />
+      <div className={`road-card-content ${contentClassName}`}>{children}</div>
+    </motion.div>
   );
 }

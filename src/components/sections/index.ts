@@ -1,0 +1,13 @@
+export { HeroSection } from "./HeroSection";
+export { DownloadSection } from "./DownloadSection";
+export { HowItWorksSection } from "./HowItWorksSection";
+export { DriverFeaturesSection } from "./DriverFeaturesSection";
+export { ProductScreenshotsSection } from "./ProductScreenshotsSection";
+export { FleetAdminSection } from "./FleetAdminSection";
+export { PartnerAPISection } from "./PartnerAPISection";
+export { TechnologySection } from "./TechnologySection";
+export { MetricsSection } from "./MetricsSection";
+export { TestimonialsSection } from "./TestimonialsSection";
+export { PlansSection } from "./PlansSection";
+export { FAQSection } from "./FAQSection";
+export { FinalCTASection } from "./FinalCTASection";

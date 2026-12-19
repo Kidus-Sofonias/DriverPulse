@@ -1,10 +1,42 @@
+import {
+  Activity,
+  BrainCircuit,
+  CarFront,
+  CheckCircle2,
+  CloudUpload,
+  Compass,
+  Download,
+  Database,
+  Fingerprint,
+  Github,
+  Globe2,
+  Languages,
+  LayoutDashboard,
+  KeyRound,
+  Linkedin,
+  Mail,
+  Menu,
+  Network,
+  Play,
+  Radar,
+  ShieldCheck,
+  Sparkles,
+  TimerReset,
+  UsersRound,
+  Waves,
+  X,
+} from "lucide-react";
+
 export const navLinks = [
-  { label: "Download", href: "#download" },
-  { label: "How It Works", href: "#how-it-works" },
-  { label: "Features", href: "#driver-features" },
-  { label: "Fleet Admin", href: "#fleet-admin" },
-  { label: "Partner API", href: "#partner-api" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Home", href: "/" },
+  { label: "System", href: "/system" },
+  { label: "Driver", href: "/driver" },
+  { label: "Fleet admin", href: "/admin" },
+  { label: "Scoring", href: "/scoring" },
+  { label: "Partner", href: "/partner" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Privacy", href: "/privacy" },
+  { label: "Download", href: "/download" },
 ];
 
 export const processSteps = [
@@ -40,15 +72,13 @@ export const driverFeatures = [
     key: "tracking",
     title: "Real-time trip tracking",
     copy: "Live trip state, elapsed time, sample sync status, and upload health in one focused workspace.",
-    detail:
-      "Built for active driving sessions with clear progress and finalize-ready states.",
+    detail: "Built for active driving sessions with clear progress and finalize-ready states.",
   },
   {
     key: "sensors",
-    title: "Sensor collection with demo fallback",
-    copy: "The app captures GPS, accelerometer, and gyroscope data and can gracefully switch into fallback demo behavior when needed.",
-    detail:
-      "Useful for onboarding, demos, and environments with limited sensor availability.",
+    title: "Real sensor collection",
+    copy: "The app captures GPS, accelerometer, and gyroscope data directly from the device.",
+    detail: "Uses real GPS, accelerometer, and gyroscope input.",
   },
   {
     key: "score",
@@ -167,7 +197,7 @@ export const plans = [
   {
     title: "Partner API",
     price: "For teams with an existing system",
-    copy: "Connect your current driver and trip platform to Drive Pulse with an API key and compact, replay-safe trip summaries.",
+    copy: "Connect your current driver and trip platform to Drive Pulse with an API key and compact trip summaries.",
     bullets: [
       "No driver password migration",
       "Organization-scoped API access",
@@ -184,6 +214,59 @@ const apkSizeMB = "~56 MB";
 const buildDate = "2026-07-30";
 
 export { appVersion, apkSizeMB, buildDate };
+
+export const featureIcons = {
+  tracking: TimerReset,
+  sensors: Radar,
+  score: ShieldCheck,
+  reasons: Fingerprint,
+  events: Activity,
+  history: Compass,
+  languages: Languages,
+  review: LayoutDashboard,
+} as const;
+
+export const stats = [
+  {
+    value: 50,
+    suffix: "+",
+    label: "Trips captured and scored in the system",
+    decimals: 0,
+  },
+  {
+    value: 6,
+    suffix: "",
+    label: "Active driver accounts using the mobile app",
+    decimals: 0,
+  },
+  {
+    value: 144000,
+    suffix: "+",
+    label: "Sensor samples collected from live trips",
+    decimals: 0,
+  },
+  {
+    value: 3,
+    suffix: "",
+    label: "Driving event types detected (braking, turning, unstable)",
+    decimals: 0,
+  },
+];
+
+export const technologyCards = [
+  {
+    title: "ML + rule-based scoring",
+    copy: "The platform balances predictive modeling with rule logic so safety output stays both intelligent and explainable.",
+  },
+  {
+    title: "Confidence-aware decisions",
+    copy: "Every trip result includes a confidence signal so teams know when to trust automation and when to review more closely.",
+  },
+  {
+    title: "Event detection that tells the story",
+    copy: "Hard braking, turning, unstable motion, and route context turn raw sensor streams into operationally useful insight.",
+  },
+];
 
 export const faqs = [
   {
@@ -202,9 +285,9 @@ export const faqs = [
       "No. Standard sign-up creates driver accounts. Admin capabilities only unlock for users whose backend role is already set to admin.",
   },
   {
-    question: "Is the product useful for demos before field rollout?",
+    question: "Is the product useful before field rollout?",
     answer:
-      "Yes. The app supports sensor collection workflows alongside fallback demo behavior so you can present the experience even before a full rollout is complete.",
+      "Yes. The live product flow can be demonstrated with real or staged field sessions.",
   },
   {
     question: "What infrastructure does Drive Pulse run on?",

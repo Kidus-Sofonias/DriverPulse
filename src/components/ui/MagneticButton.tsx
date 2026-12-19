@@ -1,19 +1,24 @@
 import type { HTMLMotionProps } from "framer-motion";
 import { motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { useMemo } from "react";
 import type { ReactNode } from "react";
 
 type MagneticButtonProps = {
   children: ReactNode;
   href?: string;
+  to?: string;
+  download?: string;
   variant?: "primary" | "secondary";
   className?: string;
-} & Omit<HTMLMotionProps<"a">, "children">;
+} & Omit<HTMLMotionProps<"span">, "children" | "ref">;
 
 export function MagneticButton({
   children,
   href = "#",
+  to,
+  download,
   variant = "primary",
   className = "",
   ...rest
@@ -31,11 +36,10 @@ export function MagneticButton({
   }, [variant]);
 
   return (
-    <motion.a
-      href={href}
+    <motion.span
       className={`group relative inline-flex items-center gap-2 overflow-hidden rounded-full border px-5 py-3 text-sm font-semibold transition ${variantClass} ${className}`}
       style={{ x, y }}
-      onMouseMove={(event) => {
+      onMouseMove={(event: any) => {
         const bounds = event.currentTarget.getBoundingClientRect();
         mouseX.set((event.clientX - bounds.left - bounds.width / 2) * 0.12);
         mouseY.set((event.clientY - bounds.top - bounds.height / 2) * 0.18);
@@ -45,11 +49,37 @@ export function MagneticButton({
         mouseY.set(0);
       }}
       whileTap={{ scale: 0.98 }}
-      {...rest}
     >
       <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/18 to-white/0 opacity-0 transition duration-500 group-hover:translate-x-full group-hover:opacity-100" />
-      <span className="relative z-10">{children}</span>
-      <ArrowUpRight className="relative z-10 h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-    </motion.a>
+      {to ? (
+        <Link
+          to={to}
+          className="relative z-10 flex items-center gap-2"
+          {...(download ? { download } : {})}
+        >
+          {children}
+          <ArrowSwap />
+        </Link>
+      ) : (
+        <a
+          href={href}
+          download={download}
+          className="relative z-10 flex items-center gap-2"
+          {...(rest as any)}
+        >
+          {children}
+          <ArrowSwap />
+        </a>
+      )}
+    </motion.span>
+  );
+}
+
+function ArrowSwap() {
+  return (
+    <span className="button-icon-swap relative h-4 w-4" aria-hidden="true">
+      <ArrowUpRight className="button-icon button-icon-current h-4 w-4" />
+      <ArrowRight className="button-icon button-icon-next h-4 w-4" />
+    </span>
   );
 }

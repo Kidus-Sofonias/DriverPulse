@@ -4,21 +4,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        ink: "#06111f",
-        slate: "#0f1b2d",
-        mist: "#99acc4",
-        sky: "#7dd3fc",
-        aqua: "#5eead4",
-        lime: "#c7f36b",
-        peach: "#ffb780",
+        ink: "#04101B",
+        slate: "#0B1B2E",
+        mist: "#DCE9F6",
+        sky: "#7DD3FC",
+        aqua: "#5EEAD4",
+        lime: "#C7F36B",
+        peach: "#FFB780",
       },
       fontFamily: {
         display: ["Space Grotesk", "sans-serif"],
         body: ["Manrope", "sans-serif"],
       },
       boxShadow: {
-        glow: "0 0 0 1px rgba(125, 211, 252, 0.2), 0 24px 80px rgba(6, 17, 31, 0.38)",
-        lime: "0 18px 48px rgba(199, 243, 107, 0.22)",
+        glow: "0 20px 50px rgba(125, 211, 252, 0.16)",
+        lime: "0 12px 32px rgba(199, 243, 107, 0.16)",
       },
       backgroundImage: {
         noise:
