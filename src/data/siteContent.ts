@@ -209,9 +209,9 @@ export const plans = [
 ];
 
 // App version & build info
-const appVersion = "0.1.0";
-const apkSizeMB = "~56 MB";
-const buildDate = "2026-07-30";
+const appVersion = "0.2.0";
+const apkSizeMB = "61.4 MiB";
+const buildDate = "2026-12-19";
 
 export { appVersion, apkSizeMB, buildDate };
 
@@ -313,6 +313,6 @@ export const appDownloadFeatures = [
 export const infrastructureStatus = [
   { label: "Backend", value: "Live on Render", status: "active" },
   { label: "Database", value: "Supabase PostgreSQL", status: "active" },
-  { label: "APK", value: "v0.1.0 Ready", status: "active" },
+  { label: "APK", value: "v0.2.0 Ready", status: "active" },
   { label: "Languages", value: "EN / AM / OM", status: "active" },
 ];
