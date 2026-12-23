@@ -166,7 +166,7 @@ export function HeroSection() {
                         transition={{ delay: 0.6, duration: 0.4 }}
                       >
                         <span className="relative flex h-2.5 w-2.5">
-                          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime shadow-[0_0_8px_rgba(199,243,107,0.7)]" />
+                          <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-lime shadow-[0_0_8px_rgba(155,244,159,0.7)]" />
                         </span>
                         <span className="text-xs font-semibold uppercase tracking-wider">
                           {status.label}

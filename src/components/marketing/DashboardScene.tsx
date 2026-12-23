@@ -21,7 +21,7 @@ export function DashboardScene() {
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(125,211,252,0.14),transparent_26%),radial-gradient(circle_at_left,rgba(94,234,212,0.1),transparent_20%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(155,244,159,0.14),transparent_26%),radial-gradient(circle_at_left,rgba(155,244,159,0.1),transparent_20%)]" />
 
       <div className="relative z-10">
         <div className="rounded-[28px] border border-sky/20 bg-[#122539] px-4 py-3">

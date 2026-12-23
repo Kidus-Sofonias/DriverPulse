@@ -79,7 +79,7 @@ export function AdminPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
               >
-                <TiltCard className="p-6" glow="rgba(125, 211, 252, 0.2)">
+                <TiltCard className="p-6" glow="rgba(155, 244, 159, 0.2)">
                   <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.05] text-sky mb-6">
                     <Icon className="h-6 w-6" />
                   </div>
@@ -164,7 +164,7 @@ export function AdminPage() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08, duration: 0.5 }}
               >
-                <TiltCard className="p-6" glow="rgba(94, 234, 212, 0.18)">
+                <TiltCard className="p-6" glow="rgba(155, 244, 159, 0.18)">
                   <div className="grid h-14 w-14 place-items-center rounded-2xl border border-white/10 bg-white/[0.05] text-aqua mb-6">
                     <Icon className="h-6 w-6" />
                   </div>

@@ -40,7 +40,7 @@ export function DownloadPage() {
           <span className="section-index">[ DOWNLOAD / ANDROID ]</span>
           <h1>YOUR NEXT<br /><i>SAFER MILE.</i></h1>
           <p>Drive Pulse turns your phone’s motion and location signals into a clear trip story.</p>
-          <a className="button-acid button-large" href="/drive%20pulse%20collection.apk" download="drive pulse collection.apk" onClick={handleDownload}>
+          <a className="button-acid button-large" href="/drivepulse%20sample%20collection.apk" download="drivepulse sample collection.apk" onClick={handleDownload}>
             DOWNLOAD APK {downloadStarted ? <Check size={18} aria-hidden="true" /> : <ArrowDownToLine size={18} aria-hidden="true" />}
           </a>
           <small>ANDROID APP · APK DOWNLOAD · 61.4 MiB</small>
@@ -57,7 +57,7 @@ export function DownloadPage() {
           <h3>Included in this build</h3><ul><li>Driver trip tracking, vehicle setup, history, and score explanations.</li><li>Fleet review, driver oversight, and trip route review for admin accounts.</li><li>English, Amharic, and Oromo language options.</li></ul>
           <h3>Known limitations</h3><p>Android APK distribution only. The app configuration does not publish a minimum Android version. Background location is enabled for trip detection, subject to Android permissions and battery restrictions.</p>
         </div>
-        <a className="button-acid" href="/drive%20pulse%20collection.apk" download="drive pulse collection.apk" onClick={handleDownload}>
+        <a className="button-acid" href="/drivepulse%20sample%20collection.apk" download="drivepulse sample collection.apk" onClick={handleDownload}>
           DOWNLOAD 0.2.0 {downloadStarted ? <Check size={16} aria-hidden="true" /> : <ArrowDownToLine size={16} aria-hidden="true" />}
         </a>
       </section>

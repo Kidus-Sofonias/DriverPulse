@@ -18,7 +18,7 @@ export function TechnologySection() {
 
           <TiltCard
             className="mt-10 overflow-hidden p-6"
-            glow="rgba(199, 243, 107, 0.22)"
+            glow="rgba(155, 244, 159, 0.22)"
           >
             <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
               <div className="rounded-[28px] border border-white/10 bg-white/[0.03] p-5">
@@ -90,7 +90,7 @@ export function TechnologySection() {
         </div>
 
         <div className="space-y-5">
-          <TiltCard className="p-5" glow="rgba(125, 211, 252, 0.2)">
+          <TiltCard className="p-5" glow="rgba(155, 244, 159, 0.2)">
             <p className="text-xs uppercase tracking-[0.2em] text-mist">
               Technology stack
             </p>
@@ -133,7 +133,7 @@ export function TechnologySection() {
             </div>
           </TiltCard>
 
-          <TiltCard className="p-5" glow="rgba(94, 234, 212, 0.18)">
+          <TiltCard className="p-5" glow="rgba(155, 244, 159, 0.18)">
             <p className="text-xs uppercase tracking-[0.2em] text-mist">
               Model output snapshot
             </p>

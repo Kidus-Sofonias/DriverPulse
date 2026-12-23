@@ -5,24 +5,25 @@ export default {
     extend: {
       colors: {
         ink: "#04101B",
-        slate: "#0B1B2E",
-        mist: "#DCE9F6",
-        sky: "#7DD3FC",
-        aqua: "#5EEAD4",
-        lime: "#C7F36B",
-        peach: "#FFB780",
+        slate: "#0a1a2e",
+        mist: "#ffffff",
+        sky: "#9bf49f",
+        aqua: "#9bf49f",
+        lime: "#9bf49f",
+        peach: "#9bf49f",
+        white: "#ffffff",
       },
       fontFamily: {
         display: ["Space Grotesk", "sans-serif"],
         body: ["Manrope", "sans-serif"],
       },
       boxShadow: {
-        glow: "0 20px 50px rgba(125, 211, 252, 0.16)",
-        lime: "0 12px 32px rgba(199, 243, 107, 0.16)",
+        glow: "0 20px 50px rgba(4, 16, 27, 0.16)",
+        lime: "0 12px 32px rgba(155, 244, 159, 0.16)",
       },
       backgroundImage: {
         noise:
-          "radial-gradient(circle at top, rgba(125, 211, 252, 0.12), transparent 38%), radial-gradient(circle at bottom right, rgba(94, 234, 212, 0.14), transparent 34%)",
+          "radial-gradient(circle at top, rgba(4, 16, 27, 0.12), transparent 38%), radial-gradient(circle at bottom right, rgba(155, 244, 159, 0.14), transparent 34%)",
       },
       keyframes: {
         float: {

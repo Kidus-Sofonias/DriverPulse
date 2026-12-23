@@ -8,7 +8,7 @@ export function DownloadSection() {
   return (
     <section id="download" className="section-shell py-24 sm:py-28">
       <div className="glass-panel relative overflow-hidden rounded-[40px] p-6 sm:p-8 lg:p-10">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(125,211,252,0.12),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(199,243,107,0.10),transparent_28%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(155,244,159,0.12),transparent_30%),radial-gradient(circle_at_bottom_left,rgba(155,244,159,0.10),transparent_28%)]" />
         <div className="relative z-10">
           <SectionTitle
             eyebrow="Download the App"
@@ -139,7 +139,7 @@ export function DownloadSection() {
                   key={item.label}
                   className="flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2"
                 >
-                  <span className="h-2.5 w-2.5 rounded-full bg-lime shadow-[0_0_10px_rgba(199,243,107,0.6)]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-lime shadow-[0_0_10px_rgba(155,244,159,0.6)]" />
                   <span className="text-sm font-semibold text-white">
                     {item.label}
                   </span>

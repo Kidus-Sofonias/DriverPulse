@@ -29,8 +29,8 @@ export function DriverFeaturesSection() {
                 className="h-full p-5"
                 glow={
                   index % 2 === 0
-                    ? "rgba(94, 234, 212, 0.24)"
-                    : "rgba(125, 211, 252, 0.28)"
+                    ? "rgba(155, 244, 159, 0.24)"
+                    : "rgba(155, 244, 159, 0.28)"
                 }
               >
                 <div className="flex h-full flex-col">

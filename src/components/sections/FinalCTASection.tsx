@@ -11,7 +11,7 @@ export function FinalCTASection() {
   return (
     <section id="final-cta" className="section-shell py-24 sm:py-28">
       <div className="glass-panel relative overflow-hidden rounded-[40px] p-8 sm:p-10 lg:p-12">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(125,211,252,0.16),transparent_22%),radial-gradient(circle_at_bottom_right,rgba(199,243,107,0.14),transparent_24%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,rgba(155,244,159,0.16),transparent_22%),radial-gradient(circle_at_bottom_right,rgba(155,244,159,0.14),transparent_24%)]" />
         <div className="relative z-10 grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <span className="eyebrow">

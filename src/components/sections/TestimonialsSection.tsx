@@ -25,7 +25,7 @@ export function TestimonialsSection() {
           >
             <TiltCard
               className="h-full p-5"
-              glow="rgba(125, 211, 252, 0.2)"
+              glow="rgba(155, 244, 159, 0.2)"
             >
               <p className="text-base leading-8 text-white/90">
                 "{testimonial.quote}"

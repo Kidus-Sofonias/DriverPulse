@@ -42,7 +42,7 @@ export function ScoringPage() {
             <div className="rounded-[32px] border border-white/15 bg-[#0a1727] p-8 shadow-glow max-w-[520px] mx-auto">
               <div className="mb-6 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <div className="h-3 w-3 rounded-full bg-lime shadow-[0_0_12px_rgba(199,243,107,0.7)]" />
+                  <div className="h-3 w-3 rounded-full bg-lime shadow-[0_0_12px_rgba(155,244,159,0.7)]" />
                   <span className="text-[10px] font-bold uppercase tracking-wider text-white">
                     Model output snapshot
                   </span>

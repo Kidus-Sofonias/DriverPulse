@@ -27,8 +27,8 @@ export function PlansSection() {
               className="h-full p-6"
               glow={
                 index === 0
-                  ? "rgba(125, 211, 252, 0.24)"
-                  : "rgba(199, 243, 107, 0.2)"
+                  ? "rgba(155, 244, 159, 0.24)"
+                  : "rgba(155, 244, 159, 0.2)"
               }
             >
               <div
