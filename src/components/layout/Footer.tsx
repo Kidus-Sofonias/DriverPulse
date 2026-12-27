@@ -5,7 +5,7 @@ export function Footer() {
   return (
     <footer className="site-footer">
       <div className="footer-top">
-        <Link to="/" className="footer-brand"><span className="brand-mark">DP<span>↗</span></span><span>DRIVE PULSE</span></Link>
+        <Link to="/" className="footer-brand"><img src="/favicon.svg" alt="Drive Pulse" className="brand-mark-img" /><span>DRIVE PULSE</span></Link>
         <p>Better signals.<br /><b>Safer miles.</b></p>
         <Link className="footer-cta" to="/download">GET THE APP <ArrowUpRight size={16} /></Link>
       </div>

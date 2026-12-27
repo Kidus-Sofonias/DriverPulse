@@ -20,7 +20,7 @@ export function Header() {
     <header className="site-header">
       <div className="site-nav">
         <Link to="/" className="brand-lockup" aria-label="Drive Pulse home" onClick={() => setOpen(false)}>
-          <span className="brand-mark">DP<span>↗</span></span>
+          <img src="/favicon.svg" alt="Drive Pulse" className="brand-mark-img" />
           <span className="brand-name">DRIVE<span>PULSE</span><small>DRIVER INTELLIGENCE</small></span>
         </Link>
 
